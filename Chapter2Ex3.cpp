@@ -9,20 +9,31 @@ Display the purchase amount
 
 #include <iostream>
 using namespace std;
-const double stateTax = 0.04;
-const double countyTax = 0.02;
+
+
 
 
 int main()
 {
-	double ItemCost = 95.00;
-	double totalTax = ItemCost + ItemCost * stateTax + ItemCost * countyTax;
+	double StateTax;
+	double CountyTax;
+	double ItemCost;
+	
+
+	cout << "Please enter the State tax (as a decimal): ";
+	cin >> StateTax;
+	cout << "Please enter the Coutnty Tax (as a decimal): ";
+	cin >> CountyTax;
+	cout << "What is the cost of the item you purchased?";
+	cin >> ItemCost;
+
+	double totalTax = (ItemCost * StateTax) + (ItemCost * CountyTax);
 	double totalCost = totalTax + ItemCost;
 
-	cout << "The toatal cost of the item is $" << ItemCost << endl;
-	cout << "The total tax including a state tax of " << stateTax << endl;
-	cout << "and a county tax of " << countyTax << endl;
+	cout << "The total tax including a state tax of " << StateTax << endl;
+	cout << "and a county tax of " << CountyTax << endl;
 	cout <<"You owe the store a total of $" << totalCost << endl;
+
 
 	return 0;
 
